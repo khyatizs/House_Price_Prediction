@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>House Price Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>House Price Prediction</h1>
+
+        <form method="POST">
+
+            <label>Area (Square Feet)</label><br>
+            <input type="number"
+                   name="area"
+                   min="100"
+                   placeholder="e.g. 1500"
+                   required><br><br>
+
+            <label>Bedrooms</label><br>
+            <input type="number"
+                   name="bedrooms"
+                   min="1"
+                   max="10"
+                   placeholder="e.g. 3"
+                   required><br><br>
+
+            <label>Bathrooms</label><br>
+            <input type="number"
+                   name="bathrooms"
+                   min="1"
+                   max="10"
+                   placeholder="e.g. 2"
+                   required><br><br>
+
+            <label>Age of House</label><br>
+            <input type="number"
+                   name="age"
+                   min="0"
+                   max="100"
+                   placeholder="e.g. 5"
+                   required><br><br>
+
+            <button type="submit">
+                Predict Price
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>Estimated House Price</h2>
+
+            <p>₹ {{ "{:,.0f}".format(prediction) }}</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
